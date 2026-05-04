@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CyberMini Africa – Securing Tomorrow's Minds</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --lime: #C8FF00;
+  --lime-dark: #A3D100;
+  --night: #0A0E1A;
+  --deep: #111827;
+  --panel: #161D2E;
+  --border: rgba(200,255,0,0.15);
+  --text: #E8EDF5;
+  --muted: #7A8499;
+  --accent2: #00E5FF;
+  --accent3: #FF6B35;
+  --r: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  height: 68px;
+  background: rgba(10,14,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800;
+  text-decoration: none; color: var(--text);
+}
+.nav-logo .logo-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--lime); display: flex; align-items: center; justify-content: center;
+}
+.nav-logo .logo-icon svg { width: 22px; height: 22px; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--lime); }
+.nav-cta {
+  background: var(--lime); color: var(--night); border: none;
+  padding: 9px 20px; border-radius: 8px; font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+.nav-cta:hover { transform: translateY(-1px); background: #d4ff1a; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 5vw 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(200,255,0,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+  top: 30%; right: 10%;
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 100px; padding: 6px 16px;
+  font-size: 12px; font-weight: 500; color: var(--lime);
+  margin-bottom: 28px;
+  animation: fadeUp .6s ease both;
+}
+.hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+  max-width: 900px;
+  margin-bottom: 10px;
+  animation: fadeUp .7s .1s ease both;
+}
+.hero h1 .lime { color: var(--lime); }
+.hero-tagline {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--muted); max-width: 560px;
+  margin: 0 auto 36px;
+  font-weight: 300;
+  animation: fadeUp .7s .2s ease both;
+}
+.hero-actions {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp .7s .3s ease both;
+}
+.btn-primary {
+  background: var(--lime); color: var(--night);
+  padding: 14px 32px; border-radius: 10px; border: none;
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(200,255,0,0.3); }
+.btn-ghost {
+  background: transparent; color: var(--text);
+  padding: 14px 32px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: border-color .15s, background .15s;
+}
+.btn-ghost:hover { border-color: var(--lime); background: rgba(200,255,0,0.05); }
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 72px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp .7s .4s ease both;
+}
+.stat { text-align: center; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--lime); }
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* ── SECTION BASE ── */
+section { position: relative; z-index: 1; }
+.section-inner { max-width: 1140px; margin: 0 auto; padding: 100px 5vw; }
+.section-tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--lime);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800; margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 1.05rem; color: var(--muted);
+  max-width: 560px; font-weight: 300;
+}
+
+/* ── LOGO SECTION ── */
+.logo-section {
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.logo-showcase {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 32px; padding: 80px 5vw;
+  max-width: 1140px; margin: 0 auto;
+}
+.logo-big {
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.logo-mark {
+  width: 110px; height: 110px;
+  background: var(--lime);
+  border-radius: 28px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  box-shadow: 0 0 60px rgba(200,255,0,0.35);
+}
+.logo-mark svg { width: 68px; height: 68px; }
+.logo-wordmark {
+  font-family: 'Syne', sans-serif;
+  font-size: 3rem; font-weight: 800;
+  letter-spacing: -.02em;
+}
+.logo-wordmark span { color: var(--lime); }
+.logo-sub-text {
+  font-size: 13px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--muted); margin-top: -12px;
+}
+.logo-variants {
+  display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+}
+.logo-var {
+  background: var(--night); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-var.dark-bg { background: #fff; }
+.logo-var .lv-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--lime); display:flex;align-items:center;justify-content:center; }
+.logo-var .lv-icon svg { width: 22px; height: 22px; }
+.logo-var.dark-bg .lv-icon { background: var(--night); }
+.logo-var.dark-bg .lv-text { color: var(--night); }
+.lv-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; }
+
+/* ── VISION / MISSION ── */
+.vm-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin-top: 48px;
+}
+.vm-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 40px;
+  position: relative; overflow: hidden;
+}
+.vm-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+}
+.vm-card.vision::before { background: var(--lime); }
+.vm-card.mission::before { background: var(--accent2); }
+.vm-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.vm-card.vision .vm-icon { background: rgba(200,255,0,0.1); }
+.vm-card.mission .vm-icon { background: rgba(0,229,255,0.1); }
+.vm-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+.vm-card.vision h3 { color: var(--lime); }
+.vm-card.mission h3 { color: var(--accent2); }
+.vm-card p { color: var(--muted); font-size: .95rem; line-height: 1.75; }
+.values-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-top: 32px;
+}
+.value-chip {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.value-chip .vc-icon { font-size: 22px; }
+.value-chip .vc-label { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; }
+.value-chip .vc-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ── COURSES ── */
+.courses-bg { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.age-tabs {
+  display: flex; gap: 8px; margin: 36px 0 32px; flex-wrap: wrap;
+}
+.age-tab {
+  padding: 10px 20px; border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--muted);
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all .2s;
+}
+.age-tab:hover { border-color: var(--lime); color: var(--text); }
+.age-tab.active { background: var(--lime); color: var(--night); border-color: var(--lime); }
+.courses-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.course-card {
+  background: var(--night);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+  display: none;
+}
+.course-card.visible { display: block; }
+.course-card:hover { transform: translateY(-4px); border-color: rgba(200,255,0,0.4); }
+.course-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.course-age-badge {
+  background: rgba(200,255,0,0.12); color: var(--lime);
+  font-size: 11px; font-weight: 700; font-family: 'Syne', sans-serif;
+  padding: 4px 12px; border-radius: 100px; border: 1px solid rgba(200,255,0,0.3);
+}
+.course-level {
+  font-size: 11px; color: var(--muted); font-weight: 500;
+}
+.course-body { padding: 20px 24px; }
+.course-body h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.course-body p { font-size: .875rem; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+.course-meta {
+  display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.meta-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted);
+}
+.meta-item svg { width: 14px; height: 14px; stroke: var(--lime); fill: none; stroke-width: 2; }
+.course-topics { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.course-topics li {
+  font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px;
+}
+.course-topics li::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lime); flex-shrink: 0;
+}
+.course-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.course-price { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--lime); }
+.course-price small { font-size: 11px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+.enroll-btn {
+  background: var(--lime); color: var(--night);
+  border: none; padding: 8px 18px; border-radius: 8px;
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: transform .15s;
+}
+.enroll-btn:hover { transform: scale(1.04); }
+
+/* ── HOW IT WORKS ── */
+.steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2px; margin-top: 56px;
+  border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+}
+.step {
+  background: var(--panel); padding: 36px 28px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.step:last-child { border-right: none; }
+.step-num {
+  font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800;
+  color: rgba(200,255,0,0.12); line-height: 1; margin-bottom: 16px;
+}
+.step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.step p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+/* ── TESTIMONIALS ── */
+.testi-bg { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px; margin-top: 48px;
+}
+.testi-card {
+  background: var(--night); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 28px;
+}
+.testi-stars { color: var(--lime); font-size: 14px; margin-bottom: 14px; }
+.testi-text { font-size: .9rem; color: var(--text); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.testi-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--lime); display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; color: var(--night);
+  flex-shrink: 0;
+}
+.testi-name { font-size: 13px; font-weight: 600; }
+.testi-role { font-size: 12px; color: var(--muted); }
+
+/* ── FAQ ── */
+.faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 2px; }
+.faq-item {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; margin-bottom: 4px;
+}
+.faq-q {
+  width: 100%; background: none; border: none; color: var(--text);
+  font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 600;
+  padding: 20px 24px; text-align: left; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: color .2s;
+}
+.faq-q:hover { color: var(--lime); }
+.faq-q .faq-icon { transition: transform .25s; font-size: 18px; color: var(--muted); }
+.faq-q.open .faq-icon { transform: rotate(45deg); color: var(--lime); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  font-size: .9rem; color: var(--muted); line-height: 1.75;
+  padding: 0 24px; transition: max-height .35s ease, padding .35s ease;
+}
+.faq-a.open { max-height: 200px; padding: 0 24px 20px; }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 100px 5vw;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-glow {
+  position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(200,255,0,0.1) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.cta-section h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 16px; max-width: 700px; margin-left: auto; margin-right: auto; }
+.cta-section p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin: 0 auto 36px; }
+.cta-form {
+  display: flex; gap: 10px; max-width: 440px; margin: 0 auto; flex-wrap: wrap; justify-content: center;
+}
+.cta-input {
+  flex: 1; min-width: 220px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 18px;
+  color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px;
+  outline: none; transition: border-color .2s;
+}
+.cta-input::placeholder { color: var(--muted); }
+.cta-input:focus { border-color: var(--lime); }
+.cta-submit {
+  background: var(--lime); color: var(--night); border: none;
+  padding: 13px 24px; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: transform .15s;
+}
+.cta-submit:hover { transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  padding: 60px 5vw 40px;
+}
+.footer-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+}
+.footer-brand .logo-line { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-brand .fl-icon { width: 32px; height: 32px; background: var(--lime); border-radius: 7px; display:flex;align-items:center;justify-content:center; }
+.footer-brand .fl-icon svg { width: 20px; height: 20px; }
+.footer-brand .fl-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; }
+.footer-brand p { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 240px; }
+.footer-col h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+.footer-col ul li a:hover { color: var(--lime); }
+.footer-bottom {
+  max-width: 1140px; margin: 48px auto 0;
+  padding-top: 24px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  font-size: 12px; color: var(--muted);
+}
+.footer-bottom a { color: var(--lime); text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .vm-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0A0E1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        <circle cx="12" cy="16" r="1" fill="#0A0E1A"/>
+      </svg>
+    </div>
+    CyberMini<span style="color:var(--lime)">Africa</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#enroll" class="nav-cta">Enroll Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-badge"><span class="dot"></span> Africa's #1 Cybersecurity Academy for Kids</div>
+  <h1>Building Africa's <span class="lime">Cyber Heroes</span> — One Kid at a Time</h1>
+  <p class="hero-tagline">Hands-on cybersecurity education for children aged 7–13. Safe. Fun. Future-proof.</p>
+  <div class="hero-actions">
+    <a href="#courses" class="btn-primary">Explore Courses</a>
+    <a href="#about" class="btn-ghost">Learn More</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Age Groups</div></div>
+    <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Course Tracks</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Online & In-Person</div></div>
+    <div class="stat"><div class="stat-num">7–13</div><div class="stat-label">Age Range</div></div>
+  </div>
+</section>
+
+<!-- LOGO SECTION -->
+<section class="logo-section" id="about">
+  <div class="logo-showcase">
+    <p class="section-tag" style="text-align:center">Our Brand Identity</p>
+    <div class="logo-big">
+      <div class="logo-mark">
+        <svg viewBox="0 0 68 68" fill="none">
+          <rect x="10" y="26" width="48" height="32" rx="6" fill="#0A0E1A" stroke="#0A0E1A" stroke-width="1"/>
+          <path d="M18 26V18a16 16 0 0 1 32 0v8" stroke="#0A0E1A" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="34" cy="42" r="5" fill="#0A0E1A"/>
+          <rect x="32" y="45" width="4" height="7" rx="2" fill="#0A0E1A"/>
+          <!-- shield accent lines -->
+          <path d="M22 38 Q22 32 28 32" stroke="#C8FF00" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M46 38 Q46 32 40 32" stroke="#C8FF00" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="logo-wordmark">Cyber<span>Mini</span> Africa</div>
+      <div class="logo-sub-text">Securing Tomorrow's Minds</div>
+    </div>
+    <div class="logo-variants">
+      <div class="logo-var">
+        <div class="lv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0A0E1A" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="#0A0E1A"/></svg>
+        </div>
+        <span class="lv-text">CyberMini Africa</span>
+      </div>
+      <div class="logo-var dark-bg">
+        <div class="lv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="#C8FF00"/></svg>
+        </div>
+        <span class="lv-text">CyberMini Africa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section>
+  <div class="section-inner">
+    <span class="section-tag reveal">Who We Are</span>
+    <h2 class="section-title reveal">Vision & Mission</h2>
+    <p class="section-sub reveal">We believe every African child deserves the knowledge to stay safe and thrive in the digital world.</p>
+    <div class="vm-grid reveal">
+      <div class="vm-card vision">
+        <div class="vm-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </div>
+        <h3>Our Vision</h3>
+        <p>To build a generation of digitally empowered African youth who can confidently navigate, protect, and shape the internet — turning Africa into a continent of cyber leaders, not just cyber users.</p>
+      </div>
+      <div class="vm-card mission">
+        <div class="vm-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To deliver fun, age-appropriate, and hands-on cybersecurity education to children aged 7–13 across Africa — equipping them with real digital safety skills, ethical tech habits, and the confidence to become Africa's next generation of cyber defenders.</p>
+      </div>
+    </div>
+    <div class="values-row reveal">
+      <div class="value-chip"><div class="vc-icon">🛡️</div><div class="vc-label">Safety First</div><div class="vc-desc">Every lesson is designed with child safety at the core</div></div>
+      <div class="value-chip"><div class="vc-icon">🎮</div><div class="vc-label">Learn by Doing</div><div class="vc-desc">Games, puzzles, and real-world simulations</div></div>
+      <div class="value-chip"><div class="vc-icon">🌍</div><div class="vc-label">Africa-First</div><div class="vc-desc">Contexts and examples rooted in African realities</div></div>
+      <div class="value-chip"><div class="vc-icon">🚀</div><div class="vc-label">Future-Ready</div><div class="vc-desc">Skills that matter in 2030 and beyond</div></div>
+      <div class="value-chip"><div class="vc-icon">🤝</div><div class="vc-label">Inclusive</div><div class="vc-desc">Accessible across backgrounds and abilities</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-bg" id="courses">
+  <div class="section-inner">
+    <span class="section-tag reveal">What We Teach</span>
+    <h2 class="section-title reveal">Courses by Age Group</h2>
+    <p class="section-sub reveal">Every program is carefully designed for the child's developmental stage — no overwhelming jargon, just real skills.</p>
+    <div class="age-tabs reveal">
+      <button class="age-tab active" onclick="filterCourses('all', this)">All Ages</button>
+      <button class="age-tab" onclick="filterCourses('7-9', this)">Ages 7–9 · Explorers</button>
+      <button class="age-tab" onclick="filterCourses('10-11', this)">Ages 10–11 · Defenders</button>
+      <button class="age-tab" onclick="filterCourses('12-13', this)">Ages 12–13 · Guardians</button>
+    </div>
+    <div class="courses-grid">
+
+      <!-- 7-9 COURSES -->
+      <div class="course-card visible" data-age="7-9">
+        <div class="course-header">
+          <span class="course-age-badge">Ages 7–9 · Explorers</span>
+          <span class="course-level">Beginner</span>
+        </div>
+        <div class="course-body">
+          <h3>Digital Safety Explorers</h3>
+          <p>An intro to the internet and staying safe online — told through stories, cartoons, and fun activities.</p>
+          <div class="course-meta">
+            <div class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6 Weeks</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Max 8 Kids</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Online / In-person</div>
+          </div>
+          <ul class="course-topics">
+            <li>What is the internet?</li>
+            <li>Good secrets vs bad secrets online</li>
+            <li>Creating strong passwords</li>
+            <li>Spotting stranger danger online</li>
+            <li>Safe vs unsafe websites</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">KSh 4,500 <small>/ term</small></div>
+          <button class="enroll-btn" onclick="alert('Enrollment form coming soon! Contact us to register.')">Enroll</button>
+        </div>
+      </div>
+
+      <div class="course-card visible" data-age="7-9">
+        <div class="course-header">
+          <span class="course-age-badge">Ages 7–9 · Explorers</span>
+          <span class="course-level">Beginner</span>
+        </div>
+        <div class="course-body">
+          <h3>My Digital Footprint</h3>
+          <p>Kids learn that everything they do online leaves a trace — and how to make it a positive one.</p>
+          <div class="course-meta">
+            <div class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>4 Weeks</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Max 10 Kids</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Online</div>
+          </div>
+          <ul class="course-topics">
+            <li>What is a digital footprint?</li>
+            <li>Photos and privacy</li>
+            <li>Kind vs unkind online behaviour</li>
+            <li>Who can see what I post?</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">KSh 3,200 <small>/ term</small></div>
+          <button class="enroll-btn" onclick="alert('Enrollment form coming soon! Contact us to register.')">Enroll</button>
+        </div>
+      </div>
+
+      <!-- 10-11 COURSES -->
+      <div class="course-card visible" data-age="10-11">
+        <div class="course-header">
+          <span class="course-age-badge" style="background:rgba(0,229,255,.1);color:var(--accent2);border-color:rgba(0,229,255,.3)">Ages 10–11 · Defenders</span>
+          <span class="course-level">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <h3>Cyber Defenders Bootcamp</h3>
+          <p>Hands-on training in recognising and responding to everyday cyber threats — for the curious and brave.</p>
+          <div class="course-meta">
+            <div class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8 Weeks</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Max 12 Kids</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Online / In-person</div>
+          </div>
+          <ul class="course-topics">
+            <li>Phishing and scam recognition</li>
+            <li>Password managers explained</li>
+            <li>Two-factor authentication</li>
+            <li>Safe social media habits</li>
+            <li>Intro to encryption concepts</li>
+            <li>Cyberbullying: how to handle it</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">KSh 6,500 <small>/ term</small></div>
+          <button class="enroll-btn" onclick="alert('Enrollment form coming soon! Contact us to register.')">Enroll</button>
+        </div>
+      </div>
+
+      <div class="course-card visible" data-age="10-11">
+        <div class="course-header">
+          <span class="course-age-badge" style="background:rgba(0,229,255,.1);color:var(--accent2);border-color:rgba(0,229,255,.3)">Ages 10–11 · Defenders</span>
+          <span class="course-level">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <h3>Safe Gamer Academy</h3>
+          <p>Gaming is great — but there are real risks. This course teaches kids how to game smart and stay safe.</p>
+          <div class="course-meta">
+            <div class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6 Weeks</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Max 10 Kids</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Online</div>
+          </div>
+          <ul class="course-topics">
+            <li>In-game scams and fake offers</li>
+            <li>Protecting your gaming account</li>
+            <li>Strangers in multiplayer games</li>
+            <li>Screen time and digital wellness</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">KSh 5,000 <small>/ term</small></div>
+          <button class="enroll-btn" onclick="alert('Enrollment form coming soon! Contact us to register.')">Enroll</button>
+        </div>
+      </div>
+
+      <!-- 12-13 COURSES -->
+      <div class="course-card visible" data-age="12-13">
+        <div class="course-header">
+          <span class="course-age-badge" style="background:rgba(255,107,53,.12);color:var(--accent3);border-color:rgba(255,107,53,.3)">Ages 12–13 · Guardians</span>
+          <span class="course-level">Advanced</span>
+        </div>
+        <div class="course-body">
+          <h3>Junior Ethical Hacker</h3>
+          <p>An exciting introduction to ethical hacking principles — how hackers think and how defenders win.</p>
+          <div class="course-meta">
+            <div class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10 Weeks</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Max 8 Kids</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Online / In-person</div>
+          </div>
+          <ul class="course-topics">
+            <li>How networks work (simplified)</li>
+            <li>Ethical hacking vs malicious hacking</li>
+            <li>Capture the Flag (CTF) intro challenges</li>
+            <li>Social engineering and how to resist it</li>
+            <li>Intro to Python for security scripts</li>
+            <li>Build your own cyber portfolio</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">KSh 9,500 <small>/ term</small></div>
+          <button class="enroll-btn" onclick="alert('Enrollment form coming soon! Contact us to register.')">Enroll</button>
+        </div>
+      </div>
+
+      <div class="course-card visible" data-age="12-13">
+        <div class="course-header">
+          <span class="course-age-badge" style="background:rgba(255,107,53,.12);color:var(--accent3);border-color:rgba(255,107,53,.3)">Ages 12–13 · Guardians</span>
+          <span class="course-level">Advanced</span>
+        </div>
+        <div class="course-body">
+          <h3>Cyber Privacy & Human Rights</h3>
+          <p>Why privacy matters, how governments and companies use data, and how young Africans can protect their rights online.</p>
+          <div class="course-meta">
+            <div class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8 Weeks</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Max 12 Kids</div>
+            <div class="meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Online</div>
+          </div>
+          <ul class="course-topics">
+            <li>Data and who owns it</li>
+            <li>VPNs and why they exist</li>
+            <li>Surveillance and digital rights</li>
+            <li>Misinformation and fake news</li>
+            <li>Building digital activism skills</li>
+          </ul>
+        </div>
+        <div class="course-footer">
+          <div class="course-price">KSh 7,800 <small>/ term</small></div>
+          <button class="enroll-btn" onclick="alert('Enrollment form coming soon! Contact us to register.')">Enroll</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <span class="section-tag reveal">The Process</span>
+    <h2 class="section-title reveal">How It Works</h2>
+    <p class="section-sub reveal">Getting started is simple. We handle everything — you just bring the curious kid.</p>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Pick a Course</h3>
+        <p>Browse courses by your child's age group. Each track is designed for their exact learning stage.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Register & Pay</h3>
+        <p>Fill in a quick enrollment form. Secure flexible payment options including M-Pesa.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Join a Class</h3>
+        <p>Attend live sessions online or in-person. Small groups mean your child always gets attention.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Earn a Certificate</h3>
+        <p>Every graduate receives a CyberMini Africa certificate — their first step towards a cyber career.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-bg">
+  <div class="section-inner">
+    <span class="section-tag reveal">What Parents Say</span>
+    <h2 class="section-title reveal">Real Stories, Real Impact</h2>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My 9-year-old now checks every link before she clicks it. She even taught me about phishing! CyberMini Africa changed how our whole family uses the internet."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AO</div>
+          <div><div class="testi-name">Amina Okonkwo</div><div class="testi-role">Parent · Lagos, Nigeria</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My son was sceptical at first but after the first Capture the Flag session he was hooked. He wants to be an ethical hacker when he grows up now!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">DM</div>
+          <div><div class="testi-name">David Mwangi</div><div class="testi-role">Parent · Nairobi, Kenya</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The instructors made cybersecurity feel like a superpower, not a scary subject. My daughter finished the Defenders track with so much confidence."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">FN</div>
+          <div><div class="testi-name">Fatima Ndlovu</div><div class="testi-role">Parent · Johannesburg, SA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <span class="section-tag reveal">Questions</span>
+    <h2 class="section-title reveal">Frequently Asked</h2>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Does my child need any tech experience? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Not at all! Our Explorer courses (ages 7–9) are designed for complete beginners. Even for the advanced Guardian track, we welcome kids with just basic internet experience. We meet every child where they are.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What device does my child need? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Any smartphone, tablet, or laptop with a stable internet connection is fine for online classes. For in-person sessions, we provide the devices. No special software is required upfront.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How long is each class session? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Sessions run for 60–75 minutes, twice a week. We've designed them to match children's attention spans — energetic, hands-on, and always ending on a high note.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is there a certificate at the end? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes! Every child who completes a course receives a digital CyberMini Africa certificate. It's a great addition to school portfolios and a real confidence booster.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I pay in installments? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Absolutely. We support M-Pesa, bank transfer, and flexible payment plans. We believe affordability should never be a barrier to cyber education. Reach out to discuss options.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="enroll">
+  <div class="cta-glow"></div>
+  <h2 class="reveal">Ready to Raise Africa's Next Cyber <span style="color:var(--lime)">Hero?</span></h2>
+  <p class="reveal">Join hundreds of parents who are giving their kids the most important skill of the 21st century.</p>
+  <div class="cta-form reveal">
+    <input class="cta-input" type="email" placeholder="Your email address"/>
+    <button class="cta-submit" onclick="alert('Thank you! We\'ll be in touch shortly.')">Get Started →</button>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:14px;position:relative;z-index:1">No spam. Just course updates and enrolment info.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-line">
+        <div class="fl-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0A0E1A" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="#0A0E1A"/></svg>
+        </div>
+        <span class="fl-name">CyberMini Africa</span>
+      </div>
+      <p>Securing Tomorrow's Minds — Africa's first dedicated cybersecurity academy for children aged 7–13.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="#">Explorers (7–9)</a></li>
+        <li><a href="#">Defenders (10–11)</a></li>
+        <li><a href="#">Guardians (12–13)</a></li>
+        <li><a href="#">School Programs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">hello@cybermini.africa</a></li>
+        <li><a href="#">+254 700 000 000</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Nairobi, Kenya</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 CyberMini Africa. All rights reserved.</span>
+    <span>Built with ❤️ for Africa's future defenders · <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<script>
+// Course filter
+function filterCourses(age, btn) {
+  document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.course-card').forEach(card => {
+    if (age === 'all' || card.dataset.age === age) {
+      card.classList.add('visible');
+    } else {
+      card.classList.remove('visible');
+    }
+  });
+}
+
+// FAQ toggle
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
